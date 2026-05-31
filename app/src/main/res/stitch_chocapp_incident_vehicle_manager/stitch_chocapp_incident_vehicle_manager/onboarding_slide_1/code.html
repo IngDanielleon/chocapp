@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - ChocApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed": "#e2e0fc",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "surface-container": "#edeeef",
+                    "surface-tint": "#bf0811",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#916f6b",
+                    "primary": "#bb020f",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#e6bdb8",
+                    "secondary": "#5d5c74",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "inverse-primary": "#ffb4aa",
+                    "on-surface": "#191c1d",
+                    "tertiary": "#805200",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#e02a25",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "tertiary-fixed": "#ffddb4",
+                    "background": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface-variant": "#5c403c",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#410001",
+                    "on-tertiary-fixed": "#291800",
+                    "secondary-container": "#e2e0fc",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#63627a",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "surface-dim": "#d9dadb",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#a16900",
+                    "on-primary-fixed-variant": "#930008",
+                    "primary-fixed": "#ffdad5",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "container-padding": "16px",
+                    "unit": "4px",
+                    "tap-target-min": "56px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8F9FA;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .onboarding-image-container {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Top Navigation (Skip) -->
+<nav class="flex justify-end items-center px-margin-mobile h-tap-target-min w-full fixed top-0 z-50">
+<button class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors">
+            Omitir
+        </button>
+</nav>
+<main class="flex flex-col min-h-screen w-full relative">
+<!-- Illustration Section -->
+<div class="flex-1 flex flex-col items-center justify-center pt-16 px-margin-mobile">
+<div class="relative w-full max-w-sm onboarding-image-container flex justify-center items-center">
+<!-- Main Illustration Placeholder -->
+<div class="relative w-72 h-72 md:w-96 md:h-96 bg-surface-container rounded-full flex items-center justify-center overflow-hidden">
+<img alt="Onboarding Illustration" class="w-full h-full object-cover opacity-90 mix-blend-multiply" data-alt="A professional studio-lit 3D illustration of a modern smartphone capturing a high-resolution photo of a metallic silver car with a dented bumper. The scene is set against a clean, minimalist background of soft whites and cool greys, consistent with a high-end corporate mobile app. Bold red accents from the ChocApp brand highlight the camera interface on the phone screen. The lighting is soft and directional, creating a realistic yet clean aesthetic focused on legal documentation and speed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvP253OBYAD-gMlPe5zKCjBDggcdfH90kJb13FClSGoHPn_FGE4ZSz9K02JieI1hoQz_08AsyVkFmAqL139OY4J-XhKl1igR3_zvq1V6l6bqReusRtry2mGhKz0dJRE0vskzliNPkhfmLLdXErT3XeN_jcBWeChzK3gRgjv7Oc1a48T8Dk8dvv2JGciHUdgqDEBMbkeN1nghgs70k2VEu_ayE3eWWY1qNjAFeNi2j0feLtOMCsrFjQDG2dQqn9HhowMyEJJECr07s"/>
+<!-- Floating UI elements for depth -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-primary rounded-xl flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-primary text-4xl">photo_camera</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="bg-surface-container-lowest rounded-t-[32px] px-margin-mobile pt-10 pb-12 shadow-[0_-8px_40px_rgba(0,0,0,0.04)]">
+<div class="max-w-md mx-auto space-y-8">
+<!-- Text Group -->
+<div class="space-y-4 text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+                        Registra tu choque al instante
+                    </h1>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+                        Toma fotos desde todos los ángulos y documenta el accidente como evidencia legal.
+                    </p>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center gap-2">
+<div class="w-8 h-2 bg-primary rounded-full transition-all duration-300"></div>
+<div class="w-2 h-2 bg-surface-variant rounded-full"></div>
+<div class="w-2 h-2 bg-surface-variant rounded-full"></div>
+</div>
+<!-- Actions -->
+<div class="space-y-4">
+<button class="w-full h-tap-target-min bg-primary text-on-primary font-label-lg text-label-lg rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-all flex items-center justify-center gap-2 group">
+                        Siguiente
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Atmosphere Decor -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-secondary-container/20 rounded-full blur-[80px] pointer-events-none"></div>
+<script>
+        // Simple micro-interaction for the button
+        document.querySelector('button').addEventListener('click', () => {
+            // Future navigation logic would go here
+            console.log('Navigating to slide 2');
+        });
+
+        // Add a parallax-like effect to the illustration
+        document.addEventListener('mousemove', (e) => {
+            const img = document.querySelector('.onboarding-image-container');
+            if(img) {
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                img.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            }
+        });
+    </script>
+</body></html>

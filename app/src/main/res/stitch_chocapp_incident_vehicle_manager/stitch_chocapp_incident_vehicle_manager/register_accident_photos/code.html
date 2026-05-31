@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed": "#e2e0fc",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container": "#edeeef",
+                        "surface-tint": "#bf0811",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "outline": "#916f6b",
+                        "primary": "#bb020f",
+                        "surface-container-low": "#f3f4f5",
+                        "outline-variant": "#e6bdb8",
+                        "secondary": "#5d5c74",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "inverse-primary": "#ffb4aa",
+                        "on-surface": "#191c1d",
+                        "tertiary": "#805200",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#e02a25",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "tertiary-fixed": "#ffddb4",
+                        "background": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "surface-variant": "#e1e3e4",
+                        "on-surface-variant": "#5c403c",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed": "#410001",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#e2e0fc",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#63627a",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "surface-dim": "#d9dadb",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#a16900",
+                        "on-primary-fixed-variant": "#930008",
+                        "primary-fixed": "#ffdad5",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-padding": "16px",
+                        "unit": "4px",
+                        "tap-target-min": "56px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hotspot-ring {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0; }
+            100% { transform: scale(.8); opacity: 0; }
+        }
+        .car-bg-pattern {
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 bg-surface fixed top-0">
+<div class="flex items-center gap-4">
+<button aria-label="Volver" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Registro de Choque</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">help</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-grow pt-tap-target-min pb-32 px-margin-mobile max-w-md mx-auto w-full">
+<!-- Step Indicator & Title -->
+<section class="mt-8 mb-6">
+<div class="flex justify-between items-end mb-2">
+<h2 class="font-display-lg text-display-lg text-primary">Fotografía tu vehículo</h2>
+<span class="font-label-lg text-label-lg text-secondary mb-1">Paso 2 de 4</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Captura los 8 ángulos obligatorios para el reporte oficial de la aseguradora.</p>
+</section>
+<!-- Progress Overview Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-8 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-lg text-label-lg text-on-surface">3 de 8 ángulos fotografiados</span>
+<span class="font-label-md text-label-md text-primary font-bold">37%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-500" style="width: 37.5%"></div>
+</div>
+</div>
+<!-- Car Illustration with Hotspots -->
+<div class="relative aspect-[3/4] w-full car-bg-pattern rounded-3xl border border-outline-variant/50 overflow-hidden mb-8 flex items-center justify-center">
+<!-- Main Car Illustration -->
+<img alt="Vehículo diagrama superior" class="w-48 h-auto opacity-40 rotate-180 object-contain mix-blend-multiply" data-alt="A clean, minimalist top-down architectural technical illustration of a generic modern sedan car, isolated on a light gray background. The lighting is perfectly flat and clinical, consistent with a professional insurance claim application. The aesthetic is corporate modern with high-contrast sharp edges, using a neutral palette with slight red accents. The car is positioned vertically to allow for interactive hotspots around its perimeter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDztzaEScVAwdebL_rAXrt4-n_d305jmroRogzMMvvVXbcEkdz12EztdgiQzXwOBJc_7Lp495W6OOGQegl1Ist-l-S9-I-fvTnmylEm7VjSLz3rNUzucgEE-VHCsEEnx6THDdaq5hVbNwjgRvTrXi0CAXKcRFKGraQ_5wcaqMIRokAvnhlL9cuDjQB-9YaRG4l7_DrPkXHx_6hjcDK-vw0ar_VSIcHAJ5IqdXCB0lSKCqoTOJRCv_GiGWoxEpgkIDxCcNtpJcKRVHk"/>
+<!-- Hotspots Container -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- 1. Frente (Completed) -->
+<button class="absolute top-[10%] left-1/2 -translate-x-1/2 pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-on-tertiary-fixed-variant/10 rounded-full border-2 border-on-tertiary-fixed-variant flex items-center justify-center shadow-md bg-white">
+<span class="material-symbols-outlined text-[#27AE60]" style="font-variation-settings: 'wght' 700">check</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Frente</span>
+</button>
+<!-- 2. Frente 45 Izq (Pending) -->
+<button class="absolute top-[20%] left-[15%] pointer-events-auto flex flex-col items-center group">
+<div class="relative w-10 h-10 bg-white rounded-full border-2 border-outline flex items-center justify-center shadow-md hover:border-primary transition-colors">
+<div class="absolute inset-0 rounded-full border-2 border-primary/30 hotspot-ring"></div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">photo_camera</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Frontal Izq</span>
+</button>
+<!-- 3. Frente 45 Der (Completed) -->
+<button class="absolute top-[20%] right-[15%] pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-on-tertiary-fixed-variant flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[#27AE60]" style="font-variation-settings: 'wght' 700">check</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Frontal Der</span>
+</button>
+<!-- 4. Lado Izquierdo (Pending) -->
+<button class="absolute top-1/2 left-[5%] -translate-y-1/2 pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-outline flex items-center justify-center shadow-md hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">photo_camera</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Lado Izq</span>
+</button>
+<!-- 5. Lado Derecho (Pending) -->
+<button class="absolute top-1/2 right-[5%] -translate-y-1/2 pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-outline flex items-center justify-center shadow-md hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">photo_camera</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Lado Der</span>
+</button>
+<!-- 6. Trasero 45 Izq (Pending) -->
+<button class="absolute bottom-[20%] left-[15%] pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-outline flex items-center justify-center shadow-md hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">photo_camera</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Trasero Izq</span>
+</button>
+<!-- 7. Trasero 45 Der (Pending) -->
+<button class="absolute bottom-[20%] right-[15%] pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-outline flex items-center justify-center shadow-md hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">photo_camera</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Trasero Der</span>
+</button>
+<!-- 8. Trasero (Completed) -->
+<button class="absolute bottom-[10%] left-1/2 -translate-x-1/2 pointer-events-auto flex flex-col items-center group">
+<div class="w-10 h-10 bg-white rounded-full border-2 border-on-tertiary-fixed-variant flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[#27AE60]" style="font-variation-settings: 'wght' 700">check</span>
+</div>
+<span class="mt-1 font-label-md text-label-md bg-white/90 px-2 py-0.5 rounded shadow-sm text-secondary">Trasero</span>
+</button>
+</div>
+</div>
+<!-- Instructions Section -->
+<section class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Instrucciones de cumplimiento</h3>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg text-on-surface">Iluminación Adecuada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Asegúrate de que la placa sea visible y no haya sombras fuertes cubriendo el daño.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary">distance</span>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg text-on-surface">Distancia Recomendada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mantente a 2-3 metros del vehículo para capturar el contexto del entorno.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Actions / Navigation Replacement for Transactional Flow -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest p-margin-mobile border-t border-outline-variant/20 flex gap-4 z-50">
+<button class="flex-1 h-tap-target-min rounded-xl border border-outline text-secondary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors">
+            Guardar Borrador
+        </button>
+<button class="flex-[2] h-tap-target-min bg-primary text-white rounded-xl font-label-lg text-label-lg shadow-lg active:scale-95 transition-all disabled:opacity-50 disabled:active:scale-100" disabled="">
+            Siguiente Paso
+        </button>
+</footer>
+<!-- Simple Micro-interaction Script -->
+<script>
+        // Simple logic to toggle "Next" button if simulated progress was 100%
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button.pointer-events-auto');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // This is just a UI feedback trigger
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    if(icon.innerText === 'photo_camera') {
+                        icon.innerText = 'cached';
+                        icon.classList.add('animate-spin');
+                        setTimeout(() => {
+                            icon.innerText = 'check';
+                            icon.classList.remove('animate-spin');
+                            icon.style.color = '#27AE60';
+                            icon.parentElement.classList.remove('border-outline');
+                            icon.parentElement.classList.add('border-on-tertiary-fixed-variant');
+                            // In a real app, update progress bar here
+                        }, 1200);
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

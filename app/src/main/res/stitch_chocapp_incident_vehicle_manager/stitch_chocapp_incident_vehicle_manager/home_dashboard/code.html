@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChocApp - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed": "#e2e0fc",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "surface-container": "#edeeef",
+                    "surface-tint": "#bf0811",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#916f6b",
+                    "primary": "#bb020f",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#e6bdb8",
+                    "secondary": "#5d5c74",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "inverse-primary": "#ffb4aa",
+                    "on-surface": "#191c1d",
+                    "tertiary": "#805200",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#e02a25",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "tertiary-fixed": "#ffddb4",
+                    "background": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface-variant": "#5c403c",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#410001",
+                    "on-tertiary-fixed": "#291800",
+                    "secondary-container": "#e2e0fc",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#63627a",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "surface-dim": "#d9dadb",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#a16900",
+                    "on-primary-fixed-variant": "#930008",
+                    "primary-fixed": "#ffdad5",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "container-padding": "16px",
+                    "unit": "4px",
+                    "tap-target-min": "56px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .emergency-glow {
+            box-shadow: 0 0 20px rgba(232, 48, 42, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 48, 42, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(232, 48, 42, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 48, 42, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 fixed top-0 left-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User Profile Picture" class="w-full h-full object-cover" data-alt="A professional close-up headshot of a friendly man with a modern hairstyle in a bright, corporate setting. The lighting is soft and high-key, reflecting a light-mode UI aesthetic. The composition is clean and minimalist, focusing on reliability and professionalism within a high-end automotive app environment. The background is a blurred, pristine office space with accents of primary red." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVRX-gK7qKHIEyqRVBGysWENmzfuFYKx-KT4Lzpjrs6aGcbjyhHTOKmJKTxGOYOT2yDvznbdh0xPEqfRlDHKecgs6dLN0d5xad29sfSZAArAkaPee2u_DVrQ-MDbZoClw6SmLtmodevpQPd5OTluK4RgqyvoqFFPoL7LBfr0-KBuTVYWBxfp4Ws7XMKlL6Wl0b_crxHd4EFD-wxxbH12QoZagEKRRHxccVUECwSXi5Akx31Ek-e-IShrwbZUXiVxCC-e7pxjMfGIU"/>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block">Hola,</span>
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed block leading-tight">Alejandro</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors Active: opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile space-y-8">
+<!-- Hero Section: Panic Button -->
+<section class="flex flex-col items-center justify-center py-6">
+<button class="emergency-glow relative w-[120px] h-[120px] bg-primary rounded-full flex items-center justify-center transition-all active:scale-90 z-10" id="panicButton">
+<span class="material-symbols-outlined text-white text-[56px]" data-icon="emergency_home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</button>
+<div class="mt-4 text-center">
+<h2 class="font-display-lg text-display-lg font-bold text-primary">BOTÓN DE PÁNICO</h2>
+<p class="font-body-md text-body-md text-secondary mt-1">Presiona si tuviste un accidente</p>
+</div>
+</section>
+<!-- Section: Document Status (Horizontal Scroll) -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm">Estado de tus documentos</h3>
+<button class="text-primary font-label-lg text-label-lg">Ver todo</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile pb-4">
+<!-- SOAT -->
+<div class="min-w-[200px] bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-l-4 border-[#27AE60]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<span class="bg-[#27AE60]/15 text-[#27AE60] text-[10px] font-bold px-2 py-1 rounded-full">VIGENTE</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">SOAT</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vence: 12 Nov 2024</p>
+</div>
+<!-- Tecnomecánica -->
+<div class="min-w-[200px] bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-l-4 border-[#F5A623]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="build_circle">build_circle</span>
+<span class="bg-[#F5A623]/15 text-[#F5A623] text-[10px] font-bold px-2 py-1 rounded-full uppercase">Vence pronto</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface uppercase">Tecnomecánica</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vence: 15 Oct 2023</p>
+</div>
+<!-- Licencia -->
+<div class="min-w-[200px] bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-l-4 border-[#27AE60]">
+<div class="flex justify-between items-start mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="badge">badge</span>
+<span class="bg-[#27AE60]/15 text-[#27AE60] text-[10px] font-bold px-2 py-1 rounded-full">VIGENTE</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">Licencia</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vence: 05 Ene 2028</p>
+</div>
+</div>
+</section>
+<!-- Section: Mantenimiento (2x2 Grid) -->
+<section>
+<h3 class="font-headline-sm text-headline-sm mb-4">Mantenimiento</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center h-[120px] text-center border border-outline-variant/30 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="tire_repair">tire_repair</span>
+<span class="font-label-lg text-label-lg text-on-surface">Llantas</span>
+<span class="text-[10px] text-on-surface-variant">Revisar presión</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center h-[120px] text-center border border-outline-variant/30 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="battery_charging_full">battery_charging_full</span>
+<span class="font-label-lg text-label-lg text-on-surface">Batería</span>
+<span class="text-[10px] text-on-surface-variant">85% Salud</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center h-[120px] text-center border border-outline-variant/30 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-label-lg text-label-lg text-on-surface">Servicio</span>
+<span class="text-[10px] text-on-surface-variant">En 2.500 km</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center h-[120px] text-center border border-outline-variant/30 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="oil_barrel">oil_barrel</span>
+<span class="font-label-lg text-label-lg text-on-surface">Aceite</span>
+<span class="text-[10px] text-on-surface-variant">Nivel Óptimo</span>
+</div>
+</div>
+</section>
+<!-- Section: Incidentes recientes -->
+<section>
+<h3 class="font-headline-sm text-headline-sm mb-4">Incidentes recientes</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="car_crash">car_crash</span>
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg text-on-surface">Choque simple - Calle 100</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 Ago 2023 • Finalizado</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="minor_crash">minor_crash</span>
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg text-on-surface">Rayón parqueadero</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10 Jun 2023 • Reportado</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,0,0,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-2 hover:bg-secondary-container/20 transition-all Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="car_crash">car_crash</span>
+<span class="font-label-md text-label-md">Mis choques</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documentos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all Active: scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for panic button
+        const panicBtn = document.getElementById('panicButton');
+        panicBtn.addEventListener('click', () => {
+            // Haptic feedback simulation
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate([100, 50, 100]);
+            }
+            
+            // Visual feedback
+            panicBtn.classList.remove('emergency-glow');
+            panicBtn.classList.add('scale-150', 'opacity-0');
+            
+            setTimeout(() => {
+                alert('Iniciando protocolo de emergencia... Los servicios de asistencia han sido notificados.');
+                panicBtn.classList.remove('scale-150', 'opacity-0');
+                panicBtn.classList.add('emergency-glow');
+            }, 600);
+        });
+
+        // Simple scroll parallax/effect for the header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'bg-white/90', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-sm', 'bg-white/90', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

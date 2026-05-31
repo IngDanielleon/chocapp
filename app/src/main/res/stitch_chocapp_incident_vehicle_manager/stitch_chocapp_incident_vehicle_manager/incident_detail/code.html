@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Accidente - ChocApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed": "#e2e0fc",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container": "#edeeef",
+                        "surface-tint": "#bf0811",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "outline": "#916f6b",
+                        "primary": "#bb020f",
+                        "surface-container-low": "#f3f4f5",
+                        "outline-variant": "#e6bdb8",
+                        "secondary": "#5d5c74",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "inverse-primary": "#ffb4aa",
+                        "on-surface": "#191c1d",
+                        "tertiary": "#805200",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#e02a25",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "tertiary-fixed": "#ffddb4",
+                        "background": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "surface-variant": "#e1e3e4",
+                        "on-surface-variant": "#5c403c",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed": "#410001",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#e2e0fc",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#63627a",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "surface-dim": "#d9dadb",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#a16900",
+                        "on-primary-fixed-variant": "#930008",
+                        "primary-fixed": "#ffdad5",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-padding": "16px",
+                        "unit": "4px",
+                        "tap-target-min": "56px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 bg-surface dark:bg-surface sticky top-0">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary">Accidente</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality professional studio portrait of a man in his 30s with a confident expression, set against a clean minimalist light gray background. The lighting is soft and directional, emphasizing natural skin textures and a clean-shaven look. He is wearing a simple dark navy blue polo shirt. The overall image style is polished, corporate, and trustworthy, perfectly aligning with a modern insurance application's professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLFzldGgxvwX9GTJie9Wdxo13o04zkcRYzPpBLqm-zkQbs_tPp15dGGirnI4X5PctFl4zNTgqZTdMyVFo1FVKAm62iQvPpC81Dw_-xhtsEwCRgMHul0m4reiH5iTOD2YhaIDK9PWbK7gPJcNhcUUmf-w5hxKJ7wsUHCvkgp4CRyZqX6vDp_pQzRL1qjX0xDd40KG6N48WPmYXRAo-Ou2G2vtFm6UkdX5ftTi4M-fubTkL5QmWRSyaGyDYGLphuuKweOZCeDgxsteY"/>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Information Section -->
+<section class="px-margin-mobile pt-6 pb-4">
+<div class="flex flex-col gap-2">
+<span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-[#27AE60]/15 text-[#27AE60] font-label-md text-label-md uppercase tracking-wider">
+                    Enviado a Aseguradora
+                </span>
+<h2 class="font-headline-md text-headline-md text-on-surface">12 Oct 2023 - Calle 100, Bogotá</h2>
+<p class="font-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                    Localidad de Usaquén, Bogotá D.C.
+                </p>
+</div>
+</section>
+<!-- Bento Grid: Fast Actions & Info -->
+<section class="px-margin-mobile grid grid-cols-2 gap-4 mb-8">
+<div class="col-span-2 bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] border border-surface-variant/50">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Vehículo involucrado</p>
+<p class="font-headline-sm text-headline-sm">Toyota Corolla</p>
+<p class="font-body-sm text-on-surface-variant">Placa: XYZ-789</p>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl">directions_car</span>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 rounded bg-surface-container-high font-label-md text-label-md text-on-surface">Gris Metálico</span>
+<span class="px-2 py-1 rounded bg-surface-container-high font-label-md text-label-md text-on-surface">Modelo 2022</span>
+</div>
+</div>
+</section>
+<!-- Horizontal Photo Gallery -->
+<section class="mb-8">
+<div class="px-margin-mobile mb-4 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Evidencia Fotográfica</h3>
+<span class="font-label-lg text-label-lg text-primary">Ver todas</span>
+</div>
+<!-- Category: Ángulos -->
+<div class="mb-6">
+<p class="px-margin-mobile font-label-md text-label-md text-on-surface-variant uppercase mb-3 px-margin-mobile">Ángulos Generales</p>
+<div class="flex overflow-x-auto gap-3 px-margin-mobile hide-scrollbar">
+<div class="flex-none w-48 h-32 rounded-xl overflow-hidden shadow-sm relative group">
+<img class="w-full h-full object-cover" data-alt="A dramatic wide-angle photograph of a silver sedan with front bumper damage on a modern city street in Bogotá during daylight. The lighting is slightly overcast, casting soft shadows. The shot focuses on the car's orientation relative to the street lane. The background features clean urban architecture and blurred traffic signs, maintaining a professional documentary aesthetic with neutral tones and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv7OMSW_laVB3lPaKg8adOQeKbs-g6Ct016Hu4arsPTA2KpX8OOjlGNMZUp-rIRQbpPf1MCXPq1iSDaLRtNmA_dCbX2tLG2-Vi0BRHDhYF56IMTbDBSRjfAmub8jge8GWbP9Hq1V5nq365RSr6qTS0eaiCPCrgBpB4Rhxp-FJlY5dujuc24eVH6YmwDuAYePIZ0Yj40ZgvEIch0NjDxYxvtL188uR9oTpjrGC9iUeK3NoMhtQSdOC-4QnysW1uhBEd7ktu4WuwIvk"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2">
+<p class="text-white font-label-md text-[10px]">Frontal Derecho</p>
+</div>
+</div>
+<div class="flex-none w-48 h-32 rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="A medium shot showing the rear side view of a silver Toyota Corolla on an urban asphalt road. The image captures the vehicle's position against the curb. The lighting is crisp afternoon sun, highlighting the metallic finish of the car. The composition is clean and technical, emphasizing the car's placement in the accident scene for insurance documentation purposes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9nGPa54ukE1Pe7ExMAmuwGSY2aECMUoNfOSY6JrbBPk11tiGLm-9g9SVroQ2ODyz1CKgEy0zOy1P4C2Q77bsAW74g01pCt_52y8B2QW8z6Ukzhx1X8cSalDOcC9crveo9VoyX9SZ9-O0ecaJhAynEyr_fbBjBT6y5OZ8-_WMt3uSdL_sLNvHzAl8LnI8F15LgNrCdyV6UkWSGF6ZzJKZ9ppSxC7antOkVgWfmC3A6abe91OcC-F_C4-ZpPpx_3NZmJApUA_OktTA"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2">
+<p class="text-white font-label-md text-[10px]">Posterior Izquierdo</p>
+</div>
+</div>
+<div class="flex-none w-48 h-32 rounded-xl bg-surface-container flex flex-col items-center justify-center border-2 border-dashed border-outline-variant text-on-surface-variant">
+<span class="material-symbols-outlined">add_a_photo</span>
+<span class="font-label-md text-[10px] mt-1">Añadir</span>
+</div>
+</div>
+</div>
+<!-- Category: Terceros -->
+<div>
+<p class="px-margin-mobile font-label-md text-label-md text-on-surface-variant uppercase mb-3">Vehículos de Terceros</p>
+<div class="flex overflow-x-auto gap-3 px-margin-mobile hide-scrollbar">
+<div class="flex-none w-48 h-32 rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Technical close-up photograph of a black SUV's license plate and rear light assembly involved in a minor collision. The image is taken at eye-level with clear visibility of the plate numbers. The setting is a clean, modern city street with bright daytime lighting. The focus is sharp on the vehicle details, emphasizing clarity for legal and insurance identification in a minimalist corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABZg636uapXRi6txx0JB4VABYB7R4dWxuGVAgHHsUfCggzJjK3ArkiPvs8M-pq7cmVtthMEFfvDgWTNlDnHYfsaO7iPGN7BQfCoxrwzvVJ5AIlS0rGb5gpuH_jGHgiztuwsBvjIC5Yk9uAmtO-OPuGpn4Ptau7YioDDJi2n47SSUiGcpZQnWdq3btVk3G7XKddtZx8rc0-q0QQYvHIQ4LvUifXcKpNVJHshLvC2pKvWMzDM1OjB8UWnp_ftC07za4XcDa0u2nwfEQ"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2">
+<p class="text-white font-label-md text-[10px]">Placa Tercero</p>
+</div>
+</div>
+<div class="flex-none w-48 h-32 rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Insurance evidence photo capturing the side impact damage on a white hatchback vehicle. The shot is well-lit and clearly shows scratches and a dent on the passenger door. The environment is a gray asphalt road. The photographic style is clinical and objective, avoiding artistic filters to ensure the most accurate representation of the vehicle's condition for claim processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFl65nM_6DslR9tR0X2eLyAHHRMqq9ZtBd60VMVx3qvjAyexSfAnGEA82UrUGwqj3XCVjnacSW5aH8NMpYoGmflb2TTF3XYxgeQZIlRELNC7PLXnyGtyZChy_eCJsjqeGkWkWvlVTJftvtV9Qz2_M78BaEI3eqS6OBnEFsD4c4dnWaUldxV9M73na3hyBosYyuH09JPjwNqQDCP0JMTgYRqZcVqGUvQ7P099dQRMnFeHyBarW_dcWPOUnOykUQaG9T7lx7PCh0eoQ"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2">
+<p class="text-white font-label-md text-[10px]">Lateral Tercero</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="px-margin-mobile mb-8">
+<h3 class="font-headline-sm text-headline-sm mb-6">Estado del Trámite</h3>
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-highest">
+<!-- Step 3 (Active) -->
+<div class="relative">
+<div class="absolute -left-[30px] w-6 h-6 rounded-full bg-primary border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-primary">Notificado</p>
+<p class="font-body-sm text-on-surface-variant">12 Oct 2023 - 10:45 AM</p>
+<p class="font-body-md mt-1">La aseguradora ha recibido la evidencia y ha iniciado el caso #ACC-9041.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<div class="absolute -left-[30px] w-6 h-6 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-on-surface-variant text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Fotos cargadas</p>
+<p class="font-body-sm text-on-surface-variant">12 Oct 2023 - 10:30 AM</p>
+</div>
+</div>
+<!-- Step 1 -->
+<div class="relative">
+<div class="absolute -left-[30px] w-6 h-6 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-on-surface-variant text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Reportado</p>
+<p class="font-body-sm text-on-surface-variant">12 Oct 2023 - 10:15 AM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Action Buttons -->
+<section class="px-margin-mobile flex flex-col gap-4">
+<button class="w-full h-tap-target-min bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">description</span>
+                Generar reporte
+            </button>
+<div class="grid grid-cols-2 gap-4">
+<button class="h-tap-target-min border border-outline text-on-surface rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">share</span>
+                    Compartir
+                </button>
+<button class="h-tap-target-min bg-secondary text-on-secondary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">support_agent</span>
+                    Contactar
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Shell) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,0,0,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="car_crash" style="font-variation-settings: 'FILL' 1;">car_crash</span>
+<span class="font-label-md text-label-md">Mis choques</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documentos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</a>
+</nav>
+<script>
+        // Simple ripple-like effect or interactive feedback for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.classList.add('opacity-80');
+            });
+            button.addEventListener('touchend', function() {
+                this.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

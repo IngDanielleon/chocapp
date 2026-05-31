@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed": "#e2e0fc",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "surface-container": "#edeeef",
+                    "surface-tint": "#bf0811",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#916f6b",
+                    "primary": "#bb020f",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#e6bdb8",
+                    "secondary": "#5d5c74",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "inverse-primary": "#ffb4aa",
+                    "on-surface": "#191c1d",
+                    "tertiary": "#805200",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#e02a25",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "tertiary-fixed": "#ffddb4",
+                    "background": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface-variant": "#5c403c",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#410001",
+                    "on-tertiary-fixed": "#291800",
+                    "secondary-container": "#e2e0fc",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#63627a",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "surface-dim": "#d9dadb",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#a16900",
+                    "on-primary-fixed-variant": "#930008",
+                    "primary-fixed": "#ffdad5",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "container-padding": "16px",
+                    "unit": "4px",
+                    "tap-target-min": "56px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 sticky top-0 bg-surface dark:bg-surface">
+<div class="flex items-center gap-4">
+<button aria-label="Volver" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Paso 1 de 4</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary" data-icon="help">help</span>
+</div>
+</header>
+<main class="px-margin-mobile pt-4 pb-32 max-w-lg mx-auto">
+<!-- Title Section -->
+<section class="mb-8">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Ubicación y Contexto</h2>
+<p class="font-body-md text-secondary">Confirma dónde y cómo ocurrió el incidente.</p>
+</section>
+<!-- Map Section (Bento Style) -->
+<section class="mb-6">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+<div class="h-48 w-full relative">
+<img alt="Mapa de Bogotá" class="w-full h-full object-cover" data-alt="A sophisticated digital map visualization of Bogotá, Colombia, showcasing a clean, high-contrast street layout in a light-mode aesthetic. The map features subtle gray tones for buildings and crisp white for roads, with a vibrant red location pin at Calle 100. The lighting is bright and professional, mirroring a high-end corporate dashboard. The overall mood is focused and utilitarian, using a professional color palette of whites, grays, and deep corporate reds." data-location="Bogotá, Colombia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc_qToMZu2Aur1b2w-unW_cHQJSUDLgI-Nz5YATww7Sf022JQKRU9lXpM5F3Fl-AQ3Uz3xC7c6C2YH8au1oygCt5vJ-LOrL5pFZ04phRkloVO_9jZQx3RJ7oCITG8PIBhekplwlgPDQDk2SBS8AEqQzPyPDMZ60D_hBtw7sF9w3w7H6x3I9PK2VnD6NrLHhbg6tYtoAN0c6Norbm-5-cfkFLVRRbK2iaRTirAIZYerWUhZtU4YretL1KC2N_2rzfcaVxIfk3JrrN0"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+<div class="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+<div class="p-container-padding flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="location_on">location_on</span>
+<div>
+<label class="font-label-md text-secondary block">Dirección actual</label>
+<p class="font-headline-sm text-headline-sm text-on-surface">Calle 100 #15-30</p>
+<p class="font-body-sm text-secondary">Bogotá, Colombia</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Date and Time Grid -->
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-lowest p-container-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-l-4 border-primary">
+<label class="font-label-md text-secondary block mb-1">Fecha</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-lg text-label-lg text-on-surface">24 Oct, 2023</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-container-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-l-4 border-primary">
+<label class="font-label-md text-secondary block mb-1">Hora</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="schedule">schedule</span>
+<span class="font-label-lg text-label-lg text-on-surface">14:35 PM</span>
+</div>
+</div>
+</div>
+<!-- Contextual Selection (Chips) -->
+<section class="mb-8 space-y-6">
+<div>
+<label class="font-label-lg text-label-lg text-on-surface-variant block mb-3">Clima predominante</label>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 px-4 h-tap-target-min border border-outline rounded-xl font-label-lg text-secondary bg-surface-container-lowest transition-all active:scale-95" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[20px]" data-icon="sunny">sunny</span>
+                        Soleado
+                    </button>
+<button class="flex items-center gap-2 px-4 h-tap-target-min border-2 border-primary bg-primary-container/10 rounded-xl font-label-lg text-primary transition-all active:scale-95 shadow-sm" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[20px]" data-icon="rainy" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rainy</span>
+                        Lluvioso
+                    </button>
+</div>
+</div>
+<div>
+<label class="font-label-lg text-label-lg text-on-surface-variant block mb-3">Estado de la vía</label>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 px-4 h-tap-target-min border-2 border-primary bg-primary-container/10 rounded-xl font-label-lg text-primary transition-all active:scale-95 shadow-sm" onclick="toggleChip(this)">
+                        Buen estado
+                    </button>
+<button class="flex items-center gap-2 px-4 h-tap-target-min border border-outline rounded-xl font-label-lg text-secondary bg-surface-container-lowest transition-all active:scale-95" onclick="toggleChip(this)">
+                        Húmedo
+                    </button>
+<button class="flex items-center gap-2 px-4 h-tap-target-min border border-outline rounded-xl font-label-lg text-secondary bg-surface-container-lowest transition-all active:scale-95" onclick="toggleChip(this)">
+                        Huecos/Daños
+                    </button>
+</div>
+</div>
+</section>
+<!-- Description Field -->
+<section class="mb-8">
+<label class="font-label-lg text-label-lg text-on-surface-variant block mb-3">¿Qué pasó?</label>
+<div class="relative">
+<textarea class="w-full min-h-[120px] p-4 rounded-xl border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface-container-lowest text-on-surface font-body-md transition-all outline-none" placeholder="Describe brevemente el incidente..."></textarea>
+<div class="absolute bottom-3 right-3">
+<button class="w-10 h-10 rounded-full bg-primary-container/10 text-primary flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full bg-white shadow-[0_-8px_20px_rgba(0,0,0,0.05)] px-margin-mobile pt-4 pb-8 z-50">
+<div class="max-w-lg mx-auto">
+<button class="w-full h-tap-target-min bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform">
+                Siguiente
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        function toggleChip(button) {
+            // This is a simple toggle demo. In a real app, it would handle group selection.
+            const isSelected = button.classList.contains('border-primary');
+            
+            if (isSelected) {
+                button.classList.remove('border-2', 'border-primary', 'bg-primary-container/10', 'text-primary', 'shadow-sm');
+                button.classList.add('border', 'border-outline', 'bg-surface-container-lowest', 'text-secondary');
+                const icon = button.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+            } else {
+                button.classList.add('border-2', 'border-primary', 'bg-primary-container/10', 'text-primary', 'shadow-sm');
+                button.classList.remove('border', 'border-outline', 'bg-surface-container-lowest', 'text-secondary');
+                const icon = button.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+            }
+        }
+    </script>
+</body></html>

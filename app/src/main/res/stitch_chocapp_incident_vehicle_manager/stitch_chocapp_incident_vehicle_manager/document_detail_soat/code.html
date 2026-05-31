@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChocApp - Detalle SOAT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed": "#e2e0fc",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container": "#edeeef",
+                        "surface-tint": "#bf0811",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "outline": "#916f6b",
+                        "primary": "#bb020f",
+                        "surface-container-low": "#f3f4f5",
+                        "outline-variant": "#e6bdb8",
+                        "secondary": "#5d5c74",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "inverse-primary": "#ffb4aa",
+                        "on-surface": "#191c1d",
+                        "tertiary": "#805200",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#e02a25",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "tertiary-fixed": "#ffddb4",
+                        "background": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "surface-variant": "#e1e3e4",
+                        "on-surface-variant": "#5c403c",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed": "#410001",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#e2e0fc",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#63627a",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "surface-dim": "#d9dadb",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#a16900",
+                        "on-primary-fixed-variant": "#930008",
+                        "primary-fixed": "#ffdad5",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-padding": "16px",
+                        "unit": "4px",
+                        "tap-target-min": "56px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 bg-surface fixed top-0 left-0">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Detalle SOAT</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" data-alt="A professional close-up portrait of a modern user for a profile picture. The lighting is soft and cinematic, with a clean corporate background. The overall aesthetic is professional, minimalist, and high-quality, aligning with a premium mobile application's light mode theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKqrbO6loahgn7VrbxiDOsOoKGk4X7MCS3VIHgZTd6xyfkRoiCkIuWWRGE2JpXl-BAHQVaa6C26zCokb5h8Pl2NOfJ9wvGs6yrZ3fXWCNHg1C8J2SEvf3AjK6IZxTRySPd5wA2XNdwnBBGMAOtgfUT9WLLjMc1yNGd1McU54JIcDrkXBetNz_XhS1LqrjciLktIaxM_aCPhpcfojqYKapvKDe8K64N8i5qU-nljz8eDfcyxrqkd7uAqAQ-D6oRONNLCHzHtp7w2ck"/>
+</div>
+</div>
+</header>
+<main class="pt-[72px] pb-32 px-margin-mobile max-w-2xl mx-auto">
+<!-- Vehicle Hero Image -->
+<section class="mb-8">
+<div class="relative w-full h-48 rounded-xl overflow-hidden card-shadow">
+<img alt="Vehicle" class="w-full h-full object-cover" data-alt="A sleek, modern white sedan parked in a minimalist, high-contrast urban environment. The lighting is bright and clear daylight, emphasizing the clean lines of the car. The color palette is dominated by whites, cool greys, and a touch of corporate red in the background, creating a professional and reliable atmosphere for a mobile insurance application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD26MopdkysUKs8FcdF4jEjaac_64wXowoZev7r5fIcHKl5diSmqbAuZmS2Mf7TDhTe4wfuMcWWFbV1TIuXucM4oDO9ZklYF9fdXtAhPrghYmjCjIrlJZutk0CwnbkEo7BObO0P5LCqKNjPOaiooaoXLMDpE6Yc8zO6XFLv7zI75su-A4XFNiDAUJ37nwivvFJWH4jSHPQqaEjIa6DsDFHHQin2url-Bb7tL9wZnHHcp7vBUCJ4XszxHLUqVKJU_e_lFm6LfpBXYVM"/>
+<div class="absolute bottom-4 left-4 bg-surface-container-lowest/90 backdrop-blur px-3 py-1 rounded-lg border border-outline-variant/30">
+<p class="font-label-md text-label-md text-on-surface-variant">Placa: <span class="font-bold text-on-surface">ABC 123</span></p>
+</div>
+</div>
+</section>
+<!-- Main SOAT Digital Card -->
+<section class="mb-8">
+<div class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/20 relative overflow-hidden">
+<!-- Branding Accent -->
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-10 -mt-10"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="font-label-md text-label-md text-primary uppercase tracking-wider mb-1">Seguro Obligatorio</p>
+<h2 class="font-headline-md text-headline-md">SURA Seguros</h2>
+</div>
+<div class="bg-[#27AE60]/10 px-3 py-1 rounded-full">
+<p class="text-[#27AE60] font-label-lg text-label-lg">VIGENTE</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-6 mb-8">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">N° de Póliza</p>
+<p class="font-body-md text-body-md font-semibold">9827344510-22</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Vigencia hasta</p>
+<p class="font-body-md text-body-md font-semibold">12/01/2024</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Periodo de cobertura</p>
+<p class="font-body-md text-body-md">12/01/2023 — 12/01/2024</p>
+</div>
+</div>
+<!-- Large Countdown -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-4xl mb-2" data-icon="timer">timer</span>
+<p class="font-display-lg text-display-lg text-primary">245 días</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">para el vencimiento</p>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="mb-10 space-y-4">
+<button class="w-full h-tap-target-min bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                Renovar SOAT
+            </button>
+<button class="w-full h-tap-target-min border-2 border-on-secondary-fixed text-on-secondary-fixed font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                Descargar PDF Digital
+            </button>
+</section>
+<!-- History -->
+<section>
+<h3 class="font-headline-sm text-headline-sm mb-4">Historial de Pólizas</h3>
+<div class="space-y-3">
+<!-- History Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg">Seguros Bolívar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Venció el 12/01/2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- History Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg">Allianz Seguros</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Venció el 12/01/2022</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] bg-surface-container-lowest rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="car_crash">car_crash</span>
+<span class="font-label-md text-label-md">Mis choques</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label-md text-label-md font-bold">Documentos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Active state scaling for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Add a subtle parallax effect to the vehicle image on scroll
+        window.addEventListener('scroll', () => {
+            const vehicleImage = document.querySelector('img[data-alt*="white sedan"]');
+            const scrollValue = window.scrollY;
+            if (vehicleImage) {
+                vehicleImage.style.transform = `translateY(${scrollValue * 0.1}px)`;
+            }
+        });
+    </script>
+</body></html>

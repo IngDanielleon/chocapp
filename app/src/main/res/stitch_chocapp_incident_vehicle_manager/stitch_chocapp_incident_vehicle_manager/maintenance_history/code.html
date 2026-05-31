@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historial de Mantenimiento - ChocApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed": "#e2e0fc",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "surface-container": "#edeeef",
+                    "surface-tint": "#bf0811",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "outline": "#916f6b",
+                    "primary": "#bb020f",
+                    "surface-container-low": "#f3f4f5",
+                    "outline-variant": "#e6bdb8",
+                    "secondary": "#5d5c74",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "inverse-primary": "#ffb4aa",
+                    "on-surface": "#191c1d",
+                    "tertiary": "#805200",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#e02a25",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "tertiary-fixed": "#ffddb4",
+                    "background": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface-variant": "#5c403c",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#410001",
+                    "on-tertiary-fixed": "#291800",
+                    "secondary-container": "#e2e0fc",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#63627a",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "surface-dim": "#d9dadb",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#a16900",
+                    "on-primary-fixed-variant": "#930008",
+                    "primary-fixed": "#ffdad5",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "container-padding": "16px",
+                    "unit": "4px",
+                    "tap-target-min": "56px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: #f8f9fa;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-tap-target-min w-full z-50 fixed top-0 bg-surface dark:bg-surface">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a reliable-looking person against a clean, neutral gray background. The lighting is soft and corporate-modern, emphasizing a trustworthy and helpful demeanor. The overall aesthetic is minimalist and high-contrast, fitting a modern automotive service application's primary visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP5k1YKUim1bByEW6xncfbcrGUI43_F3wWvYzxaMsqQv5KF_sqJXKqXUHNWRROUhqvlZgag2-7-A-WN3prmizZLI5ombGelTntaz6syCRT73iO6UR2HaimjW6Slhiq1NTSvLg9JrtVlGwIWE74hDIFq_fOAdqQvUtZieV60-HVeGSor6JUxvFby6Zy7YLGFaxpOCt6212wqoi_G79dZ_YWnbEaO3IJqe3lcw2jacCsioifUG4y-Mn0ElurBmrRqe467bYN4n3A2ho"/>
+</div>
+<h1 class="font-display-lg text-headline-sm font-bold text-primary dark:text-primary-fixed">ChocApp</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed hover:bg-surface-container-low transition-colors p-2 rounded-full Active: opacity-80 transition-opacity">
+            notifications
+        </button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-2xl mx-auto">
+<header class="mb-8">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Historial de Mantenimiento</h2>
+<p class="font-body-md text-on-surface-variant">Control detallado de los servicios realizados a tu vehículo.</p>
+</header>
+<!-- Stats Overview Bento Section -->
+<section class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-primary mb-2">payments</span>
+<div>
+<p class="font-label-md text-on-surface-variant">Total Invertido</p>
+<p class="font-headline-sm text-primary">$1.450.000</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-primary mb-2">speed</span>
+<div>
+<p class="font-label-md text-on-surface-variant">Kms Actuales</p>
+<p class="font-headline-sm text-primary">45.200</p>
+</div>
+</div>
+</section>
+<!-- Service Logs List -->
+<div class="space-y-4">
+<!-- Entry: Oil Change -->
+<article class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] border-l-4 border-primary hover:scale-[1.01] transition-transform duration-200 cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">oil_barrel</span>
+</div>
+<div>
+<h3 class="font-label-lg text-on-surface">Cambio de Aceite</h3>
+<p class="font-label-md text-on-surface-variant">Filtro Sintético + 20W50</p>
+</div>
+</div>
+<span class="font-label-md bg-secondary/10 text-secondary px-2 py-1 rounded">12 Oct 2023</span>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">speed</span>
+<span class="font-body-sm text-on-surface-variant">42.100 Km</span>
+</div>
+<p class="font-headline-sm text-on-surface">$180.000</p>
+</div>
+</article>
+<!-- Entry: Battery -->
+<article class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] border-l-4 border-primary hover:scale-[1.01] transition-transform duration-200 cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">battery_charging_full</span>
+</div>
+<div>
+<h3 class="font-label-lg text-on-surface">Cambio de Batería</h3>
+<p class="font-label-md text-on-surface-variant">MAC Gold 12V High Power</p>
+</div>
+</div>
+<span class="font-label-md bg-secondary/10 text-secondary px-2 py-1 rounded">05 Sep 2023</span>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">speed</span>
+<span class="font-body-sm text-on-surface-variant">40.500 Km</span>
+</div>
+<p class="font-headline-sm text-on-surface">$420.000</p>
+</div>
+</article>
+<!-- Entry: Tires -->
+<article class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] border-l-4 border-primary hover:scale-[1.01] transition-transform duration-200 cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">tire_repair</span>
+</div>
+<div>
+<h3 class="font-label-lg text-on-surface">Cambio de Llantas</h3>
+<p class="font-label-md text-on-surface-variant">Juego x2 Michellin Pilot</p>
+</div>
+</div>
+<span class="font-label-md bg-secondary/10 text-secondary px-2 py-1 rounded">20 Jun 2023</span>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">speed</span>
+<span class="font-body-sm text-on-surface-variant">38.200 Km</span>
+</div>
+<p class="font-headline-sm text-on-surface">$850.000</p>
+</div>
+</article>
+<!-- Entry: Alignment -->
+<article class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] border-l-4 border-primary hover:scale-[1.01] transition-transform duration-200 cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-label-lg text-on-surface">Alineación y Balanceo</h3>
+<p class="font-label-md text-on-surface-variant">Preventivo anual</p>
+</div>
+</div>
+<span class="font-label-md bg-secondary/10 text-secondary px-2 py-1 rounded">15 May 2023</span>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">speed</span>
+<span class="font-body-sm text-on-surface-variant">36.000 Km</span>
+</div>
+<p class="font-headline-sm text-on-surface">$120.000</p>
+</div>
+</article>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 bg-primary text-white flex items-center gap-2 px-6 py-4 rounded-full shadow-lg hover:bg-primary-container active:scale-95 transition-all z-40 h-tap-target-min">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-lg">Registrar servicio</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] bg-surface-container-lowest rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">car_crash</span>
+<span class="font-label-md text-label-md">Mis choques</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label-md text-label-md">Documentos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-secondary-container/20 transition-all px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for service cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1.01)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Floating action button subtle entry
+        window.addEventListener('load', () => {
+            const fab = document.querySelector('button.fixed');
+            fab.style.opacity = '0';
+            fab.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                fab.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                fab.style.opacity = '1';
+                fab.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body></html>
