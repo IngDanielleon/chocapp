@@ -20,21 +20,22 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.unab.chocapp.ui.viewmodel.AuthViewModel
 import com.unab.chocapp.ui.viewmodel.DashboardViewModel
+import com.unab.chocapp.ui.viewmodel.IncidentViewModel
 import com.unab.chocapp.util.Screen
 
 @Composable
 fun MainScreen(
     dashboardViewModel: DashboardViewModel,
-    globalNavController: NavController,
-    viewModelFactory: ViewModelProvider.Factory
+    incidentViewModel: IncidentViewModel,
+    authViewModel: AuthViewModel,
+    globalNavController: NavController
 ) {
     val bottomNavController = rememberNavController()
-    
+
     Scaffold(
-        bottomBar = {
-            BottomNavBar(navController = bottomNavController)
-        }
+        bottomBar = { BottomNavBar(navController = bottomNavController) }
     ) { padding ->
         NavHost(
             navController = bottomNavController,
@@ -43,17 +44,19 @@ fun MainScreen(
         ) {
             composable(Screen.Dashboard.route) {
                 DashboardScreen(
-                    viewModel = dashboardViewModel,
-                    onReportClick = { globalNavController.navigate(Screen.RegisterAccidentContext.route) },
-                    onEmergencyClick = { globalNavController.navigate(Screen.EmergencySupport.route) },
-                    onSeeAllDocuments = { bottomNavController.navigate(Screen.Documents.route) },
-                    onIncidentClick = { globalNavController.navigate(Screen.IncidentDetail.route) }
+                    viewModel           = dashboardViewModel,
+                    onReportClick       = { globalNavController.navigate(Screen.RegisterAccidentContext.route) },
+                    onEmergencyClick    = { globalNavController.navigate(Screen.EmergencySupport.route) },
+                    onSeeAllDocuments   = { bottomNavController.navigate(Screen.Documents.route) },
+                    onIncidentClick     = { globalNavController.navigate(Screen.IncidentDetail.route) },
+                    onNotificationsClick = { globalNavController.navigate(Screen.Notifications.route) }
                 )
             }
             composable(Screen.MyCrashes.route) {
                 MyCrashesScreen(
-                    onIncidentClick = { globalNavController.navigate(Screen.IncidentDetail.route) },
-                    onEmergencyClick = { globalNavController.navigate(Screen.EmergencySupport.route) }
+                    incidentViewModel = incidentViewModel,
+                    onIncidentClick   = { globalNavController.navigate(Screen.IncidentDetail.route) },
+                    onEmergencyClick  = { globalNavController.navigate(Screen.EmergencySupport.route) }
                 )
             }
             composable(Screen.Documents.route) {
@@ -63,7 +66,8 @@ fun MainScreen(
             }
             composable(Screen.Profile.route) {
                 ProfileScreen(
-                    onLogout = { 
+                    onLogout = {
+                        authViewModel.logout()
                         globalNavController.navigate(Screen.Login.route) {
                             popUpTo(0) { inclusive = true }
                         }
@@ -85,12 +89,11 @@ fun BottomNavBar(navController: NavHostController) {
         tonalElevation = 8.dp
     ) {
         val items = listOf(
-            NavigationItem("Inicio", Screen.Dashboard.route, Icons.Default.Home),
-            NavigationItem("Mis choques", Screen.MyCrashes.route, Icons.Default.CarCrash),
-            NavigationItem("Documentos", Screen.Documents.route, Icons.Default.Description),
-            NavigationItem("Perfil", Screen.Profile.route, Icons.Default.Person)
+            NavigationItem("Inicio",      Screen.Dashboard.route,  Icons.Default.Home),
+            NavigationItem("Mis choques", Screen.MyCrashes.route,  Icons.Default.CarCrash),
+            NavigationItem("Documentos",  Screen.Documents.route,  Icons.Default.Description),
+            NavigationItem("Perfil",      Screen.Profile.route,    Icons.Default.Person)
         )
-
         items.forEach { item ->
             NavigationBarItem(
                 selected = currentRoute == item.route,
@@ -108,11 +111,15 @@ fun BottomNavBar(navController: NavHostController) {
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.1f)
+                    indicatorColor    = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.1f)
                 )
             )
         }
     }
 }
 
-data class NavigationItem(val label: String, val route: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+data class NavigationItem(
+    val label: String,
+    val route: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+)

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-files-path name="my_images" path="Pictures" />
+    <!-- Fotos tomadas con la cámara guardadas en almacenamiento externo -->
+    <external-files-path name="chocapp_images" path="Pictures/" />
+    <!-- Archivos en caché interno (fallback) -->
+    <cache-path name="chocapp_cache" path="images/" />
+    <!-- MediaStore en Pictures/ChocApp -->
+    <external-path name="external_pictures" path="Pictures/ChocApp/" />
 </paths>

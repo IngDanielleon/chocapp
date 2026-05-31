@@ -12,32 +12,38 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = PrimaryRed,
+    secondary = SecondaryNavy,
+    tertiary = TertiaryAmber,
+    background = OnSurfaceDark,
+    surface = OnSurfaceDark,
+    onPrimary = SurfaceWhite,
+    onSecondary = SurfaceWhite,
+    onTertiary = SurfaceWhite,
+    onBackground = BackgroundGray,
+    onSurface = BackgroundGray,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = PrimaryRed,
+    secondary = SecondaryNavy,
+    tertiary = TertiaryAmber,
+    background = BackgroundGray,
+    surface = SurfaceWhite,
+    onPrimary = SurfaceWhite,
+    onSecondary = SurfaceWhite,
+    onTertiary = SurfaceWhite,
+    onBackground = OnSurfaceDark,
+    onSurface = OnSurfaceDark,
+    primaryContainer = PrimaryContainer,
+    error = ErrorRed
 )
 
 @Composable
 fun ChocappTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false, // Set to false to keep our brand colors
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -53,6 +59,7 @@ fun ChocappTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = Shapes,
         content = content
     )
 }

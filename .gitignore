@@ -13,3 +13,14 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Keystores y credenciales de firma
+*.jks
+*.keystore
+store-chocapp-keys
+
+# APKs y AABs compilados
+app/release/
+
+# Directorio interno de Claude Code
+.claude/

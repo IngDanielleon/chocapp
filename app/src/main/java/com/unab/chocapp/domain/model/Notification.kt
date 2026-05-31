@@ -1,19 +1,21 @@
 package com.unab.chocapp.domain.model
 
-import java.util.Date
-
-data class Notification(
+/** Notificación del usuario. Los tipos deben coincidir exactamente con los valores de la API. */
+data class AppNotification(
     val id: String,
     val title: String,
-    val description: String,
-    val date: Date,
+    val body: String,
+    val type: NotificationType,
     val isRead: Boolean,
-    val type: NotificationType
+    val readAt: String? = null,
+    val createdAt: String
 )
 
+/** Tipos exactos de la API (SUCCESS no existe, INCIDENT_UPDATE y MAINTENANCE_REMINDER son nuevos). */
 enum class NotificationType {
+    INCIDENT_UPDATE,
+    DOCUMENT_EXPIRING,
+    MAINTENANCE_REMINDER,
     ALERT,
-    INFO,
-    SUCCESS,
-    DOCUMENT_EXPIRING
+    INFO
 }
